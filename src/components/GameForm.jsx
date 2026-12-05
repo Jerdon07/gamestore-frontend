@@ -3,9 +3,8 @@ import { useState } from 'react'
 const empty = { name: '', genreId: '', price: '', releaseDate: '' }
 
 // Limits mirror CreateGameDto / UpdateGameDto. The server remains the authority.
-export default function GameForm({ game, genres, onSubmit, onCancel }) {
+export default function GameForm({ game, genres, saving, onSubmit, onCancel }) {
   const [values, setValues] = useState(game ?? empty)
-  const [saving, setSaving] = useState(false)
 
   const bind = (name) => ({
     name,
@@ -14,23 +13,20 @@ export default function GameForm({ game, genres, onSubmit, onCancel }) {
     onChange: (e) => setValues((v) => ({ ...v, [name]: e.target.value })),
   })
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault()
-    setSaving(true)
-    const saved = await onSubmit({
+    onSubmit({
       name: values.name.trim(),
       genreId: Number(values.genreId),
       price: Number(values.price),
       releaseDate: values.releaseDate,
     })
-    setSaving(false)
-    if (saved && !game) setValues(empty)
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="panel" onSubmit={handleSubmit}>
       <h2>{game ? 'Edit game' : 'Add game'}</h2>
-      <label>Name<input {...bind('name')} autoFocus={Boolean(game)} maxLength={50} pattern=".*\S.*" /></label>
+      <label>Name<input {...bind('name')} maxLength={50} pattern=".*\S.*" /></label>
       <label>Genre
         <select {...bind('genreId')}>
           <option value="">Select…</option>
@@ -39,8 +35,10 @@ export default function GameForm({ game, genres, onSubmit, onCancel }) {
       </label>
       <label>Price<input {...bind('price')} type="number" min="1" max="100" step="0.01" /></label>
       <label>Release date<input {...bind('releaseDate')} type="date" /></label>
-      <button className="primary" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
-      {game && <button type="button" onClick={onCancel}>Cancel</button>}
+      <div className="actions">
+        <button type="button" onClick={onCancel} disabled={saving}>Cancel</button>
+        <button className="primary" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+      </div>
     </form>
   )
 }

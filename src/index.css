@@ -16,10 +16,13 @@ h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); text-transform: uppercase;
   filter: drop-shadow(0 0 18px #ff6a1366); }
 header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid; border-image: linear-gradient(90deg, var(--fire), transparent) 1; }
 header p { margin: .25rem 0 0; color: var(--muted); }
-.layout { display: grid; gap: 1.5rem; align-items: start; }
-@media (min-width: 56rem) { .layout { grid-template-columns: 19rem 1fr; } form { position: sticky; top: 1rem; } }
-form, .card, .empty { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
-form { display: grid; gap: .9rem; padding: 1.25rem; }
+header button { margin-top: 1rem; }
+dialog { width: min(26rem, calc(100% - 2rem)); padding: 0; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--fire); border-radius: .75rem; box-shadow: 0 0 48px #ff6a1344; }
+dialog::backdrop { background: #000b; backdrop-filter: blur(3px); }
+dialog [role=alert] { margin: 1.25rem 1.25rem 0; }
+.panel p { margin: 0; overflow-wrap: anywhere; }
+.card, .empty { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+.panel { display: grid; gap: .9rem; padding: 1.25rem; }
 h2 { margin: 0; font-size: 1.15rem; text-transform: uppercase; color: var(--ember); }
 label { display: grid; gap: .35rem; font-size: .8rem; color: var(--muted); }
 input, select, button { font-size: 1rem; border-radius: .4rem; min-height: 2.6rem; }
