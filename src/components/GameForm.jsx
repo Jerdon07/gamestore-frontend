@@ -30,7 +30,7 @@ export default function GameForm({ game, genres, onSubmit, onCancel }) {
   return (
     <form onSubmit={handleSubmit}>
       <h2>{game ? 'Edit game' : 'Add game'}</h2>
-      <label>Name<input {...bind('name')} maxLength={50} pattern=".*\S.*" /></label>
+      <label>Name<input {...bind('name')} autoFocus={Boolean(game)} maxLength={50} pattern=".*\S.*" /></label>
       <label>Genre
         <select {...bind('genreId')}>
           <option value="">Select…</option>
@@ -39,7 +39,7 @@ export default function GameForm({ game, genres, onSubmit, onCancel }) {
       </label>
       <label>Price<input {...bind('price')} type="number" min="1" max="100" step="0.01" /></label>
       <label>Release date<input {...bind('releaseDate')} type="date" /></label>
-      <button disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+      <button className="primary" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
       {game && <button type="button" onClick={onCancel}>Cancel</button>}
     </form>
   )

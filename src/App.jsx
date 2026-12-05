@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { api } from './api/client'
 import { useGameStore } from './hooks/useGameStore'
 import GameForm from './components/GameForm'
-import GameTable from './components/GameTable'
+import GameGrid from './components/GameGrid'
 
 export default function App() {
   const { games, genres, loading, error, setError, reload } = useGameStore()
@@ -47,18 +47,31 @@ export default function App() {
 
   return (
     <main>
-      <h1>GameStore</h1>
+      <header>
+        <h1>GameStore</h1>
+        <p>Manage your game catalog</p>
+      </header>
       {error && (
         <p role="alert">{error} <button onClick={() => reload()}>Retry</button></p>
       )}
-      <GameForm
-        key={editing?.id ?? 'new'}
-        game={editing}
-        genres={genres}
-        onSubmit={save}
-        onCancel={() => setEditing(null)}
-      />
-      {loading ? <p>Loading…</p> : <GameTable games={games} onEdit={edit} onDelete={remove} />}
+      <div className="layout">
+        <GameForm
+          key={editing?.id ?? 'new'}
+          game={editing}
+          genres={genres}
+          onSubmit={save}
+          onCancel={() => setEditing(null)}
+        />
+        <section aria-label="Games" aria-busy={loading}>
+          {loading ? (
+            <p className="empty">Loading…</p>
+          ) : error && games.length === 0 ? (
+            <p className="empty">Games unavailable.</p>
+          ) : (
+            <GameGrid games={games} onEdit={edit} onDelete={remove} />
+          )}
+        </section>
+      </div>
     </main>
   )
 }
